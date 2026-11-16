@@ -197,7 +197,9 @@ void SpeechAgentASRNode::VadDataMessageCallback(const audio_msg::msg::SmartAudio
       FillAudioData();
     }
     feed_audio_flag_ = true;
-    RCLCPP_WARN(nh_->get_logger(), "=== vad begine");
+    if (msg->event_type.value == msg->event_type.EVENT_VADBEGIN) {
+      RCLCPP_WARN(nh_->get_logger(), "vad begine");
+    }
   } else {
     // 仅结束真正开始过的会话：会话常驻后 session_inited_flag_ 恒为真，
     // 孤立的 EOS（无对应 BOS）不再触发多余的 finish+reset
@@ -207,7 +209,7 @@ void SpeechAgentASRNode::VadDataMessageCallback(const audio_msg::msg::SmartAudio
       FinishAsrSession();
       ClearAudioData();
     }
-    RCLCPP_WARN(nh_->get_logger(), "vad end ==== ");
+    RCLCPP_WARN(nh_->get_logger(), "vad end");
   }
 }
 
@@ -221,7 +223,7 @@ void SpeechAgentASRNode::AsrDataMessageCallback(const audio_msg::msg::SmartAudio
     fill_queue_.push(asr_data);
     return;
   }
-  RCLCPP_WARN(nh_->get_logger(), "feed audio");
+  RCLCPP_INFO(nh_->get_logger(), "feed audio");
   std::vector<uint8_t> asr_data = msg->data;
   if (p_sa_asr_write_) {
     int ret = p_sa_asr_write_(asr_handle_, asr_data.data(), asr_data.size());
