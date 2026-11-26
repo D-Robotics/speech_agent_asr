@@ -110,9 +110,9 @@ SpeechAgentASRNode::SpeechAgentASRNode(rclcpp::Node::SharedPtr& nh) : nh_(nh) {
   if (!p_sa_asr_reset_) {
     RCLCPP_WARN(nh_->get_logger(), "sa_asr_reset not available, fallback to destroy per utterance");
   }
-  RCLCPP_INFO(nh_->get_logger(), "asr init success");
   // 会话只创建一次：create 开销大，每轮会话结束用 sa_asr_reset清空状态并复用会话
   CreateAsrSession();
+  RCLCPP_INFO(nh_->get_logger(), "asr init success");
 }
 
 SpeechAgentASRNode::~SpeechAgentASRNode() {
@@ -223,7 +223,7 @@ void SpeechAgentASRNode::AsrDataMessageCallback(const audio_msg::msg::SmartAudio
     fill_queue_.push(asr_data);
     return;
   }
-  RCLCPP_INFO(nh_->get_logger(), "feed audio");
+  RCLCPP_DEBUG(nh_->get_logger(), "feed audio");
   std::vector<uint8_t> asr_data = msg->data;
   if (p_sa_asr_write_) {
     int ret = p_sa_asr_write_(asr_handle_, asr_data.data(), asr_data.size());
