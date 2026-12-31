@@ -20,8 +20,8 @@ colcon build --packages-select speech_agent_asr
 手动下载资源包，并解压到`/opt/tros/${TROS_DISTRO}/lib`目录下
 
 ```bash
-wget https://archive.d-robotics.cc/TogetheROS/files/speech_solution/speech_agent_asr/speech_agent_asr_v1.2.0.tar.gz
-tar -zxvf speech_agent_asr_v1.2.0.tar.gz -C /opt/tros/${TROS_DISTRO}/lib/
+wget https://archive.d-robotics.cc/TogetheROS/files/speech_solution/speech_agent_asr/speech_agent_asr_v1.3.0.tar.gz
+tar -zxvf speech_agent_asr_v1.3.0.tar.gz -C /opt/tros/${TROS_DISTRO}/lib/
 ```
 
 - 启动
